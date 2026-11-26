@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1190" viewBox="0 0 1400 1190">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="430" y="40" width="540" height="280" fill="white" stroke="black" stroke-width="3"/>
+<text x="444" y="82" font-family="Arial,sans-serif" font-size="30" font-weight="bold">«abstract» Taxi</text>
+<polyline points="430,98 970,98" fill="none" stroke="black" stroke-width="3"/>
+<polyline points="430,124 970,124" fill="none" stroke="black" stroke-width="3"/>
+<text x="444" y="167" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ GetType(): string {abstract}</text>
+<text x="444" y="201" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ Price(distance): int {abstract}</text>
+<text x="444" y="235" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ virtual ~Taxi()</text>
+<rect x="20" y="40" width="310" height="220" fill="white" stroke="black" stroke-width="3"/>
+<text x="34" y="82" font-family="Arial,sans-serif" font-size="30" font-weight="bold">Driver</text>
+<polyline points="20,98 330,98" fill="none" stroke="black" stroke-width="3"/>
+<text x="34" y="144" font-family="Arial,sans-serif" font-size="21" font-weight="normal">- taxi: unique_ptr&lt;Taxi&gt;</text>
+<polyline points="20,158 330,158" fill="none" stroke="black" stroke-width="3"/>
+<rect x="20" y="550" width="440" height="230" fill="white" stroke="black" stroke-width="3"/>
+<text x="34" y="592" font-family="Arial,sans-serif" font-size="30" font-weight="bold">Economy</text>
+<polyline points="20,608 460,608" fill="none" stroke="black" stroke-width="3"/>
+<polyline points="20,634 460,634" fill="none" stroke="black" stroke-width="3"/>
+<text x="34" y="677" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ GetType(): string</text>
+<text x="34" y="711" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ Price(distance): int</text>
+<rect x="480" y="550" width="440" height="230" fill="white" stroke="black" stroke-width="3"/>
+<text x="494" y="592" font-family="Arial,sans-serif" font-size="30" font-weight="bold">Comfort</text>
+<polyline points="480,608 920,608" fill="none" stroke="black" stroke-width="3"/>
+<polyline points="480,634 920,634" fill="none" stroke="black" stroke-width="3"/>
+<text x="494" y="677" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ GetType(): string</text>
+<text x="494" y="711" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ Price(distance): int</text>
+<rect x="940" y="550" width="440" height="230" fill="white" stroke="black" stroke-width="3"/>
+<text x="954" y="592" font-family="Arial,sans-serif" font-size="30" font-weight="bold">Business</text>
+<polyline points="940,608 1380,608" fill="none" stroke="black" stroke-width="3"/>
+<polyline points="940,634 1380,634" fill="none" stroke="black" stroke-width="3"/>
+<text x="954" y="677" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ GetType(): string</text>
+<text x="954" y="711" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ Price(distance): int</text>
+<rect x="420" y="900" width="560" height="180" fill="white" stroke="black" stroke-width="3"/>
+<text x="434" y="942" font-family="Arial,sans-serif" font-size="30" font-weight="bold">TaxiFactory</text>
+<polyline points="420,958 980,958" fill="none" stroke="black" stroke-width="3"/>
+<polyline points="420,984 980,984" fill="none" stroke="black" stroke-width="3"/>
+<text x="434" y="1027" font-family="Arial,sans-serif" font-size="21" font-weight="normal">+ Create(type): unique_ptr&lt;Taxi&gt; {static}</text>
+<polyline points="330,150 430,150" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="330,150 342.0,158.0 354.0,150.0 342.0,142.0" fill="black" stroke="black" stroke-width="3"/>
+<rect x="362" y="107" width="19" height="21" fill="white"/>
+<text x="365" y="128" font-family="Arial,sans-serif" font-size="23" font-weight="normal">1</text>
+<polyline points="240,550 240,430 540,430 540,320" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="551.0,342.0 540,320 529.0,342.0" fill="white" stroke="black" stroke-width="3"/>
+<polyline points="700,550 700,320" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="711.0,342.0 700,320 689.0,342.0" fill="white" stroke="black" stroke-width="3"/>
+<polyline points="1160,550 1160,430 860,430 860,320" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="871.0,342.0 860,320 849.0,342.0" fill="white" stroke="black" stroke-width="3"/>
+<polyline points="420,990 240,990 240,780" fill="none" stroke="black" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="251.0,802.0 240,780 229.0,802.0" fill="none" stroke="black" stroke-width="3"/>
+<rect x="77" y="853" width="92" height="23" fill="white"/>
+<text x="80" y="873" font-family="Arial,sans-serif" font-size="23" font-weight="normal">создаёт</text>
+<polyline points="700,900 700,780" fill="none" stroke="black" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="711.0,802.0 700,780 689.0,802.0" fill="none" stroke="black" stroke-width="3"/>
+<rect x="717" y="828" width="92" height="23" fill="white"/>
+<text x="720" y="848" font-family="Arial,sans-serif" font-size="23" font-weight="normal">создаёт</text>
+<polyline points="980,990 1160,990 1160,780" fill="none" stroke="black" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="1171.0,802.0 1160,780 1149.0,802.0" fill="none" stroke="black" stroke-width="3"/>
+<rect x="1187" y="853" width="92" height="23" fill="white"/>
+<text x="1190" y="873" font-family="Arial,sans-serif" font-size="23" font-weight="normal">создаёт</text>
+<text x="40" y="1153" font-family="Arial,sans-serif" font-size="23" font-weight="normal">+ public   - private   # protected. Показаны основные поля и методы.</text>
+</svg>

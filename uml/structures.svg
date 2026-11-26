@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1410" viewBox="0 0 1400 1410">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="400" y="30" width="600" height="230" fill="white" stroke="black" stroke-width="3"/>
+<text x="414" y="72" font-family="Arial,sans-serif" font-size="30" font-weight="bold">TaxiCentralDispatcher</text>
+<polyline points="400,88 1000,88" fill="none" stroke="black" stroke-width="3"/>
+<text x="414" y="134" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- drivers: Array&lt;Driver*&gt;</text>
+<text x="414" y="168" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- waiting: Queue&lt;Request&gt;</text>
+<text x="414" y="202" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- waiting_count: int</text>
+<polyline points="400,216 1000,216" fill="none" stroke="black" stroke-width="3"/>
+<rect x="30" y="450" width="600" height="340" fill="white" stroke="black" stroke-width="3"/>
+<text x="44" y="492" font-family="Arial,sans-serif" font-size="30" font-weight="bold">«template» Array&lt;T&gt;</text>
+<polyline points="30,508 630,508" fill="none" stroke="black" stroke-width="3"/>
+<text x="44" y="554" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- data: T*</text>
+<text x="44" y="588" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- size: int</text>
+<text x="44" y="622" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- cap: int</text>
+<polyline points="30,636 630,636" fill="none" stroke="black" stroke-width="3"/>
+<text x="44" y="679" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ push_back(value): void</text>
+<text x="44" y="713" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ get(index): T</text>
+<text x="44" y="747" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ length(): int</text>
+<text x="44" y="781" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- grow(): void</text>
+<rect x="770" y="450" width="600" height="340" fill="white" stroke="black" stroke-width="3"/>
+<text x="784" y="492" font-family="Arial,sans-serif" font-size="30" font-weight="bold">«template» Queue&lt;T&gt;</text>
+<polyline points="770,508 1370,508" fill="none" stroke="black" stroke-width="3"/>
+<text x="784" y="554" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- head: Node*</text>
+<text x="784" y="588" font-family="Arial,sans-serif" font-size="28" font-weight="normal">- tail: Node*</text>
+<polyline points="770,602 1370,602" fill="none" stroke="black" stroke-width="3"/>
+<text x="784" y="645" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ push(value): void</text>
+<text x="784" y="679" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ pop(): T</text>
+<text x="784" y="713" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ empty(): bool</text>
+<text x="784" y="747" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ print(): void</text>
+<rect x="770" y="1030" width="600" height="210" fill="white" stroke="black" stroke-width="3"/>
+<text x="784" y="1072" font-family="Arial,sans-serif" font-size="30" font-weight="bold">Queue&lt;T&gt;::Node</text>
+<polyline points="770,1088 1370,1088" fill="none" stroke="black" stroke-width="3"/>
+<text x="784" y="1134" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ value: T</text>
+<text x="784" y="1168" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ next: Node*</text>
+<polyline points="770,1182 1370,1182" fill="none" stroke="black" stroke-width="3"/>
+<rect x="30" y="1030" width="600" height="260" fill="white" stroke="black" stroke-width="3"/>
+<text x="44" y="1072" font-family="Arial,sans-serif" font-size="30" font-weight="bold">Request</text>
+<polyline points="30,1088 630,1088" fill="none" stroke="black" stroke-width="3"/>
+<text x="44" y="1134" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ to: string</text>
+<text x="44" y="1168" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ Type: string</text>
+<text x="44" y="1202" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ distance: int</text>
+<text x="44" y="1236" font-family="Arial,sans-serif" font-size="28" font-weight="normal">+ passenger: Passenger*</text>
+<polyline points="30,1250 630,1250" fill="none" stroke="black" stroke-width="3"/>
+<polyline points="450,260 450,360 330,360 330,450" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="450,260 442.0,272.0 450.0,284.0 458.0,272.0" fill="black" stroke="black" stroke-width="3"/>
+<rect x="347" y="382" width="19" height="21" fill="white"/>
+<text x="350" y="403" font-family="Arial,sans-serif" font-size="23" font-weight="normal">1</text>
+<polyline points="950,260 950,360 1070,360 1070,450" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="950,260 942.0,272.0 950.0,284.0 958.0,272.0" fill="black" stroke="black" stroke-width="3"/>
+<rect x="1087" y="382" width="19" height="21" fill="white"/>
+<text x="1090" y="403" font-family="Arial,sans-serif" font-size="23" font-weight="normal">1</text>
+<polyline points="1070,790 1070,1030" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="1070,790 1062.0,802.0 1070.0,814.0 1078.0,802.0" fill="black" stroke="black" stroke-width="3"/>
+<rect x="1087" y="882" width="107" height="26" fill="white"/>
+<text x="1090" y="903" font-family="Arial,sans-serif" font-size="23" font-weight="normal">0..* узлов</text>
+<polyline points="770,650 700,650 700,950 330,950 330,1030" fill="none" stroke="black" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="319.0,1008.0 330,1030 341.0,1008.0" fill="none" stroke="black" stroke-width="3"/>
+<rect x="352" y="901" width="133" height="27" fill="white"/>
+<text x="355" y="923" font-family="Arial,sans-serif" font-size="23" font-weight="normal">T = Request</text>
+<text x="40" y="1373" font-family="Arial,sans-serif" font-size="23" font-weight="normal">+ public   - private   # protected. Показаны основные поля и методы.</text>
+</svg>

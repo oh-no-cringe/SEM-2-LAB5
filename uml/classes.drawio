@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="Основные классы" id="main">
+    <mxGraphModel dx="1400" dy="1600" grid="1" gridSize="10" page="1" pageWidth="1400" pageHeight="1690" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="colleague" value="&lt;b&gt;Colleague&lt;/b&gt;&lt;hr&gt;# name: string&lt;br&gt;# status: string&lt;br&gt;# dispatcher: ITaxiDispatcher*&lt;hr&gt;+ GetName(): string&lt;br&gt;+ GetStatus(): string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="550" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="interface" value="&lt;b&gt;«interface» ITaxiDispatcher&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ RequestRide(request): void&lt;br&gt;+ NotifyDriverFree(driver): void&lt;br&gt;+ CompleteRide(driver): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="40" width="550" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="passenger" value="&lt;b&gt;Passenger&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ CallTaxi(type, to, distance): void&lt;br&gt;+ OnTaxiAssigned(driver, car, price)&lt;br&gt;+ OnWait(): void&lt;br&gt;+ OnFinish(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="550" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="driver" value="&lt;b&gt;Driver&lt;/b&gt;&lt;hr&gt;- model: string&lt;br&gt;- rating: double&lt;br&gt;- taxi: unique_ptr&amp;lt;Taxi&amp;gt;&lt;br&gt;- current: Request&lt;hr&gt;+ AcceptRide(request): void&lt;br&gt;+ FinishOrder(): void&lt;br&gt;+ ClearOrder(): void&lt;br&gt;+ GetRating(): double&lt;br&gt;+ Print(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="540" width="550" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="&lt;b&gt;«struct» Request&lt;/b&gt;&lt;hr&gt;+ to: string&lt;br&gt;+ Type: string&lt;br&gt;+ distance: int&lt;br&gt;+ passenger: Passenger*&lt;hr&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1160" width="550" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="central" value="&lt;b&gt;TaxiCentralDispatcher&lt;/b&gt;&lt;hr&gt;- drivers: Array&amp;lt;Driver*&amp;gt;&lt;br&gt;- waiting: Queue&amp;lt;Request&amp;gt;&lt;br&gt;- waiting_count: int&lt;hr&gt;+ AddDriver(name, model, type, rating)&lt;br&gt;+ RequestRide(request): void&lt;br&gt;+ CompleteRide(driver): void&lt;br&gt;+ NotifyDriverFree(driver): void&lt;br&gt;- FindDriver(type): Driver*&lt;br&gt;- CheckQueue(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1140" width="550" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="dispatcher" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.43333333333333335;entryX=0.0;entryY=0.43333333333333335;endArrow=open;endSize=18;" edge="1" parent="1" source="colleague" target="interface">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.2909090909090909;exitY=0.0;entryX=0.2909090909090909;entryY=1.0;endArrow=block;endFill=0;endSize=20;" edge="1" parent="1" source="passenger" target="colleague">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.41818181818181815;exitY=0.0;entryX=0.6545454545454545;entryY=1.0;endArrow=block;endFill=0;endSize=20;" edge="1" parent="1" source="driver" target="colleague">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="440" />
+              <mxPoint x="400" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.4186046511627907;entryX=1.0;entryY=0.4666666666666667;endArrow=block;endFill=0;endSize=20;dashed=1;" edge="1" parent="1" source="central" target="interface">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="1320" />
+              <mxPoint x="1380" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="уведомляет" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.35714285714285715;entryX=1.0;entryY=0.46875;endArrow=open;endSize=18;dashed=1;" edge="1" parent="1" source="driver" target="passenger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="passenger" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.2545454545454545;exitY=0.0;entryX=0.2545454545454545;entryY=1.0;endArrow=open;endSize=18;" edge="1" parent="1" source="request" target="passenger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="0..* drivers" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.7454545454545455;exitY=0.0;entryX=0.7454545454545455;entryY=1.0;startArrow=diamond;startFill=1;startSize=20;endArrow=none;" edge="1" parent="1" source="central" target="driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" value="current" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.7380952380952381;entryX=1.0;entryY=0.5;startArrow=diamond;startFill=1;startSize=20;endArrow=none;" edge="1" parent="1" source="driver" target="request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="850" />
+              <mxPoint x="700" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Тарифы и фабрика" id="taxi">
+    <mxGraphModel dx="1400" dy="1600" grid="1" gridSize="10" page="1" pageWidth="1400" pageHeight="1190" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="taxi" value="&lt;b&gt;«abstract» Taxi&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ GetType(): string {abstract}&lt;br&gt;+ Price(distance): int {abstract}&lt;br&gt;+ virtual ~Taxi()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="540" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="driver" value="&lt;b&gt;Driver&lt;/b&gt;&lt;hr&gt;- taxi: unique_ptr&amp;lt;Taxi&amp;gt;&lt;hr&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="310" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="economy" value="&lt;b&gt;Economy&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ GetType(): string&lt;br&gt;+ Price(distance): int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="550" width="440" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="comfort" value="&lt;b&gt;Comfort&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ GetType(): string&lt;br&gt;+ Price(distance): int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="550" width="440" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="business" value="&lt;b&gt;Business&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ GetType(): string&lt;br&gt;+ Price(distance): int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="940" y="550" width="440" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="factory" value="&lt;b&gt;TaxiFactory&lt;/b&gt;&lt;hr&gt;&lt;hr&gt;+ Create(type): unique_ptr&amp;lt;Taxi&amp;gt; {static}" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="900" width="560" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="1" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.39285714285714285;startArrow=diamond;startFill=1;startSize=20;endArrow=none;" edge="1" parent="1" source="driver" target="taxi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;entryX=0.2037037037037037;entryY=1.0;endArrow=block;endFill=0;endSize=20;" edge="1" parent="1" source="economy" target="taxi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="430" />
+              <mxPoint x="540" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;endArrow=block;endFill=0;endSize=20;" edge="1" parent="1" source="comfort" target="taxi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;entryX=0.7962962962962963;entryY=1.0;endArrow=block;endFill=0;endSize=20;" edge="1" parent="1" source="business" target="taxi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="430" />
+              <mxPoint x="860" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="создаёт" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;entryX=0.5;entryY=1.0;endArrow=open;endSize=18;dashed=1;" edge="1" parent="1" source="factory" target="economy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="создаёт" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;endArrow=open;endSize=18;dashed=1;" edge="1" parent="1" source="factory" target="comfort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="создаёт" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.5;entryY=1.0;endArrow=open;endSize=18;dashed=1;" edge="1" parent="1" source="factory" target="business">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Массив и очередь" id="structures">
+    <mxGraphModel dx="1400" dy="1600" grid="1" gridSize="10" page="1" pageWidth="1400" pageHeight="1410" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="central" value="&lt;b&gt;TaxiCentralDispatcher&lt;/b&gt;&lt;hr&gt;- drivers: Array&amp;lt;Driver*&amp;gt;&lt;br&gt;- waiting: Queue&amp;lt;Request&amp;gt;&lt;br&gt;- waiting_count: int&lt;hr&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="30" width="600" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="array" value="&lt;b&gt;«template» Array&amp;lt;T&amp;gt;&lt;/b&gt;&lt;hr&gt;- data: T*&lt;br&gt;- size: int&lt;br&gt;- cap: int&lt;hr&gt;+ push_back(value): void&lt;br&gt;+ get(index): T&lt;br&gt;+ length(): int&lt;br&gt;- grow(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="450" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" value="&lt;b&gt;«template» Queue&amp;lt;T&amp;gt;&lt;/b&gt;&lt;hr&gt;- head: Node*&lt;br&gt;- tail: Node*&lt;hr&gt;+ push(value): void&lt;br&gt;+ pop(): T&lt;br&gt;+ empty(): bool&lt;br&gt;+ print(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="770" y="450" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="node" value="&lt;b&gt;Queue&amp;lt;T&amp;gt;::Node&lt;/b&gt;&lt;hr&gt;+ value: T&lt;br&gt;+ next: Node*&lt;hr&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1030" width="600" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="&lt;b&gt;Request&lt;/b&gt;&lt;hr&gt;+ to: string&lt;br&gt;+ Type: string&lt;br&gt;+ distance: int&lt;br&gt;+ passenger: Passenger*&lt;hr&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=28;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1030" width="600" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="1" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.08333333333333333;exitY=1.0;entryX=0.5;entryY=0.0;startArrow=diamond;startFill=1;startSize=20;endArrow=none;" edge="1" parent="1" source="central" target="array">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="360" />
+              <mxPoint x="330" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="1" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.9166666666666666;exitY=1.0;entryX=0.5;entryY=0.0;startArrow=diamond;startFill=1;startSize=20;endArrow=none;" edge="1" parent="1" source="central" target="queue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="360" />
+              <mxPoint x="1070" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="0..* узлов" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;startArrow=diamond;startFill=1;startSize=20;endArrow=none;" edge="1" parent="1" source="queue" target="node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="T = Request" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5882352941176471;entryX=0.5;entryY=0.0;endArrow=open;endSize=18;dashed=1;" edge="1" parent="1" source="queue" target="request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="650" />
+              <mxPoint x="700" y="950" />
+              <mxPoint x="330" y="950" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

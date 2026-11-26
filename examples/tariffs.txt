@@ -1,0 +1,22 @@
+5
+Дмитрий
+Toyota Camry
+Comfort
+4.8
+5
+Алексей
+Mercedes E
+Business
+5
+1
+1
+Comfort
+Центр города
+2
+1
+2
+Business
+Дом
+10
+3
+0
